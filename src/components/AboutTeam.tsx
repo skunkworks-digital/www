@@ -13,10 +13,6 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 
-interface SectionProps {
-  id?: string;
-}
-
 const TeamMember = ({
   name,
   position,
