@@ -53,13 +53,11 @@ const Navbar: React.FC = () => {
             className="flex items-center text-white text-xl font-bold"
             onClick={closeMobileMenu}
           >
-            <Link to={"/"}>
-              <img
-                src={assets.logo}
-                alt="Logo"
-                className="h-12 md:h-14 w-auto cursor-pointer"
-              />
-            </Link>
+            <img
+              src={assets.logo}
+              alt="Logo"
+              className="h-12 md:h-14 w-auto cursor-pointer"
+            />
           </Link>
 
           <div className="flex items-center">
