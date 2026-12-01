@@ -44,10 +44,8 @@ export default async function handler(
       user: process.env.EMAIL_USER, // e.g., info@skunkworksdigital.co.za
       pass: process.env.EMAIL_PASSWORD
     },
-    tls: {
-      // May be needed for self-signed certificates
-      rejectUnauthorized: false
-    }
+    requireTLS: true,
+    tls: { rejectUnauthorized: true }
   });
 
   // Email content
