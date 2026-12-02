@@ -1,33 +1,19 @@
-name: Update Projects
-
+name: Projects sync readiness
+# Scheduled publishing is intentionally disabled until the project data generator exists.
 on:
-  schedule:
-    - cron: '0 0 * * *'
   workflow_dispatch:
-
+permissions:
+  contents: read
 jobs:
-  update-projects:
+  readiness:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 5
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: '16'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Update projects data
-        run: npm run update-projects
-
-      - name: Commit and push changes
-        run: |
-          git config user.name "GitHub Actions"
-          git config user.email "actions@github.com"
-          git add .
-          git commit -m "Update projects data"
-          git push
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Verify generator is implemented
+        run: node -e "if (!require('./package.json').scripts['update-projects']) { console.error('Project sync is not implemented'); process.exit(1); }"

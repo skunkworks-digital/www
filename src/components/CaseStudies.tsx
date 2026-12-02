@@ -89,7 +89,7 @@ interface FullCaseStudyModalProps {
     stats: {
       value: string;
       label: string;
-      icon?: React.ReactNode;
+      icon?: string;
     }[];
     color: string;
     location: string;

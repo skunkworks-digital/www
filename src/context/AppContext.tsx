@@ -1,11 +1,5 @@
-import { createContext } from "react";
 import { useNavigate } from "react-router-dom";
-
-type AppContextType = {
-  navigate: ReturnType<typeof useNavigate>;
-};
-
-export const AppContext = createContext<AppContextType | undefined>(undefined);
+import { AppContext } from "./navigationContext";
 
 type AppContextProviderProps = {
   children: React.ReactNode;
